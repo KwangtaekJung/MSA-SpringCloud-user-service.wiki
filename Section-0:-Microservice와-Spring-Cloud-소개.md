@@ -45,3 +45,18 @@
   - CNCF(Cloud Native Computing Foundation)
 - MSA 기반 기술
 ![image](https://user-images.githubusercontent.com/78452555/158013438-7326e7bb-c74a-4a57-9755-40bdae55f658.png)
+## Spring Cloud
+- Centralized configuration management
+  - Spring Cloud config Server
+- Location transparency
+  - Naming Server(Eureka)
+- Load Distribution (Load Balancing)
+  - Ribbon(Client Side)
+  - Spring Cloud Gateway
+- Easier REST Clients
+  - Feign Client
+- Visibility and monitoring
+  - Zipkin Distributed Tracing
+  - Netflix API gateway
+- Fault Tolerance
+  - Hystrix
