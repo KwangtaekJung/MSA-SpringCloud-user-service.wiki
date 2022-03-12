@@ -38,3 +38,10 @@
 - 서비스의 공유 지향점
   - SOA -  재사용을 통한 비용 절감
   - MSA - 
+## Microservice Architecture Structures 
+- 참고: https://waspro.tistory.com/432
+![image](https://user-images.githubusercontent.com/78452555/158013019-15e7bf8f-afe1-4556-846e-d02db429a324.png)
+- MSA 표준 구성 요소
+  - CNCF(Cloud Native Computing Foundation)
+- MSA 기반 기술
+![image](https://user-images.githubusercontent.com/78452555/158013438-7326e7bb-c74a-4a57-9755-40bdae55f658.png)
