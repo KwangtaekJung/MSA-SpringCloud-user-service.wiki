@@ -46,17 +46,30 @@
 - MSA 기반 기술
 ![image](https://user-images.githubusercontent.com/78452555/158013438-7326e7bb-c74a-4a57-9755-40bdae55f658.png)
 ## Spring Cloud
-- Centralized configuration management
-  - Spring Cloud config Server
-- Location transparency
-  - Naming Server(Eureka)
+### Main Projects
+- Spring Cloud Config
+- Spring Cloud Netflix
+- Spring Cloud Security
+- Spring Cloud Sleuth
+- Spring Cloud Starters
+- Spring Cloud Gateway
+- Spring Cloud OpenFeign
+
+***
+### Spring Cloud를 이용하여 Application 구축 시 설정해야 하는 것들
+- Centralized configuration management `=> 환경 설정 관리`
+  - Spring Cloud Config Server
+  - ![image](https://user-images.githubusercontent.com/78452555/158063311-3333c0b5-e8bb-4a36-b07c-beb22c2611f8.png)
+- Location transparency `=> 서비스의 등록과 위치 정보 확인 및 검색`
+  - Naming Server(넷플리스의 Eureka 서버를 이용)
 - Load Distribution (Load Balancing)
   - Ribbon(Client Side)
-  - Spring Cloud Gateway
-- Easier REST Clients
+  - Spring Cloud Gateway `=>여기에서는 Ribbon 보다는 Spring Cloud Gateway를 사용한다.`
+  - ![image](https://user-images.githubusercontent.com/78452555/158063418-1c32750e-f4c1-4fe9-ba6c-7dc64e788392.png)
+- Easier REST Clients `=>Microservices 간 통신`
   - Feign Client
 - Visibility and monitoring
-  - Zipkin Distributed Tracing
+  - Zipkin Distributed Tracing (혹은 ELK 등등)
   - Netflix API gateway
 - Fault Tolerance
   - Hystrix
