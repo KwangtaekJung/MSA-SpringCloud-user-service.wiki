@@ -5,3 +5,6 @@
 - User Service = 프로젝트 생성
 - User Service - 등록
 - User Service - Load Balancer
+
+### 참고 사이트
+- [Spring Cloud] Service Discover Server로 Netflix Eureka 이용하기: https://wonit.tistory.com/495
