@@ -18,5 +18,5 @@
 - IP 허용 목록에 추가
 
 ## Netflix Zuul 구현
-- Spring Boot: 2.3.8 에서 지원함. (최신 버전의 Spring Cloud Routing에서는 지원하지 않음.)
+- Spring Boot: 2.4.0 이하 에서 지원함. (최신 버전의 Spring Cloud Routing에서는 Zuul 지원하지 않음.)
 - Zuul: API Gateway 역할
