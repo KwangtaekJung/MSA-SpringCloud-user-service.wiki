@@ -19,4 +19,20 @@
 
 ## Netflix Zuul 구현
 - Spring Boot: 2.4.0 이하 에서 지원함. (최신 버전의 Spring Cloud Routing에서는 Zuul 지원하지 않음.)
-- Zuul: API Gateway 역할
+- First Service, Second Service
+  - Spring Boot: 2.3.8
+  - Developer Tools: Lombok
+  - Web: Spring Web
+- Zuul Service
+  - Spring Boot: 2.3.8
+  - Web: Spring Web
+  - Spring Cloud Routing: Zuul (API Gateway 역할) `@EnableZuulProxy`
+    - ZuulFilter
+
+## Spring Cloud Gateway - 기본
+- Developer Tools: Spring Boot DevTools
+- Spring Cloud Discovery: Eureka Discovery Client
+- Spring Cloud Routing: Gateway
+
+## Spring Cloud Gateway - Filter
+- Filter using Java Code - FilterConfig.java
