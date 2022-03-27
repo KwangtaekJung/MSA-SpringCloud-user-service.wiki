@@ -205,6 +205,24 @@ public class LoggingFilter extends AbstractGatewayFilterFactory<LoggingFilter.Co
   - 방법2) `$ mvn spring-boot:run -Dspring-boot.run.jvmArguments='-Dserver.port=9003'`
   - 방법3) 
     ```
-       $ mvn clean compile package
-       $ java -jar -Dserver.port=9004 ./target/user-service-0.0.1-SNAPSHOT.jar
+    $ mvn clean compile package
+    $ java -jar -Dserver.port=9004 ./target/user-service-0.0.1-SNAPSHOT.jar
     ```
+  - 방법4) Random Port 설정한다. 첫번째는 Intellij에서 Run, 두번째는 Terminal에서 포트 지정 없이 application 구동 `$ mvn spring-boot:run`
+```
+server:
+  port: 0  #random port
+
+spring:
+  application:
+    name: my-first-service
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:  #랜덤포트 설정 시 Eureka Server에서 port가 0으로 모두 표시되므로 각각을 구별하기 위해 다음처럼 설정한다.
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+```
