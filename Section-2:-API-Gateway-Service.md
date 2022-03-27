@@ -197,3 +197,14 @@ public class LoggingFilter extends AbstractGatewayFilterFactory<LoggingFilter.Co
 }
 ```
 ## Spring Cloud Gateway - Eureka 연동
+- Eureka Server: discovery service
+- Eureka Client: APIGATEWAY-SERVICE, MY-FIRST-SERVICE, MY-SECOND-SERVICE
+## Spring Cloud Gateway - Load Balancer
+- First Service, Second Service를 각 2개씩 기동
+  - 방법1) VM Options -> -Dserver.port=[다른포트]
+  - 방법2) `$ mvn spring-boot:run -Dspring-boot.run.jvmArguments='-Dserver.port=9003'`
+  - 방법3) 
+    ```
+       $ mvn clean compile package
+       $ java -jar -Dserver.port=9004 ./target/user-service-0.0.1-SNAPSHOT.jar
+    ```
