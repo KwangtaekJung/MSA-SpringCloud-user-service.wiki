@@ -207,7 +207,8 @@ public class LoggingFilter extends AbstractGatewayFilterFactory<LoggingFilter.Co
 #          uri: http://localhost:8081
           uri: lb://MY-FIRST-SERVICE
 ```
-- First Service, Second Service를 각 2개씩 기동 `=>궁극적으로 Random Port를 이용하는 방식으로 Load Balancer를 통하도록 한다.`
+- First Service, Second Service를 각 2개씩 기동 
+  - 궁극적으로 Random Port를 이용하는 방식으로 Load Balancer를 통하도록 한다. 방법1,2,3)은 참고만 하자.
   - 방법1) VM Options -> -Dserver.port=[다른포트]
   - 방법2) `$ mvn spring-boot:run -Dspring-boot.run.jvmArguments='-Dserver.port=9003'`
   - 방법3) 
