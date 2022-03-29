@@ -32,3 +32,7 @@
 ## Users Microservice 회원 가입
 
 ## Users Microservice Security
+- Authentication + Authorization
+- BCryptPasswordEncoder
+  - Password를 해싱 하기 위해 Bcrypt 알고리즘 사용
+  - 랜덤 Salt를 부여하여 여러 번 Hash를 적용한 암호화 방식
