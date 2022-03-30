@@ -13,3 +13,16 @@
     - 인증 성공 시 사용자에게 Token 발행
       - Jwts.builder()
       - response.addHeader("token", jwt)
+## JWT
+- 전통적인 방법
+- Token 기반 방법
+  - https://jwt.io
+- JWT 장점
+  - 클라이언트 독립적인 서비스 (stateless)
+  - CDN (Content Delivery Network)
+  - No Cookie-Session (No CSRF, 사이트 간 요청 위조)
+  - 지속적인 토큰 저장
+
+## Bearer Authentication
+- API에 접속하기 위해서는 access token을 API 서버에 제출해서 인증 처리.
+- OAuth를 위해서 고안된 방법, RFC6750
