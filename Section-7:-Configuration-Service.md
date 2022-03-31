@@ -21,3 +21,5 @@
   - 서버 재기동 `=>불편하고 좋지 않다.`
   - Actuator refresh `=>재부팅하지 않고 가능함.` =>구버전에서만 동작하는 것인지???
   - Spring Cloud Bus 사용 `=>Actuator을 사용하는 것보다 더 편리함.`
+- Spring Cloud Config 서버 동작 확인
+  - http://localhost:8888/ecommerce/default
