@@ -13,6 +13,7 @@
 - 각 서비스를 다시 빌드하지 않고, 바로 적응 가능
 - 애플리케이션 배포 파이프라인을 통해 DEV-UAT-PROD 환경에 맞는 구성 정보 사용
 - 우선 순위
+  - bootstrap.yml
   - applicatino.yml
   - application-name.yml `=>user-service.yml`
   - application-name-<profile>.yml `=>user-service-dev.yml`
