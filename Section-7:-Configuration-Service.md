@@ -19,5 +19,5 @@
   - application-name-<profile>.yml `=>user-service-dev.yml`
 - Changed configuration valeus => 아래 3가지 방법이 있음.
   - 서버 재기동 `=>불편하고 좋지 않다.`
-  - Actuator refresh `=>재부팅하지 않고 가능함.`
+  - Actuator refresh `=>재부팅하지 않고 가능함.` =>구버전에서만 동작하는 것인지???
   - Spring Cloud Bus 사용 `=>Actuator을 사용하는 것보다 더 편리함.`
