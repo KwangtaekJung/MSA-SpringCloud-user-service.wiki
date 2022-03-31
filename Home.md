@@ -8,6 +8,7 @@
 - [[Section 6: Users Microservice -2]]
 - [[Section 7: Configuration Service]]
 - [[Section 8: Spring Cloud Bus]]
+## Part 2
 - [[Section 9: 설정 정보의 암호화 처리]]
 - [[Section 10: Microservice 간 통신]]
 - [[Section 11: 데이터 동기화를 위한 Apache Kafka의 활용-1]]
