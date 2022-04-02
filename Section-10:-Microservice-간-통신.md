@@ -24,4 +24,4 @@
 
 ## FeignException
 - FeignException 발생  `=>원래 발생하는 Exception이 아닌 FeignException 발생함.`
-- 
+  - 잘못된 주소 입력 시 본래 Microservice에서는 404 발생하지만 최종 Feign Client에서는 FeignException(500)이 발생함.
