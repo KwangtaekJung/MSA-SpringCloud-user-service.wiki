@@ -18,3 +18,10 @@
   - 호출하려는 HTTP Endpoint에 대한 interface 생성
   - @FeignClient 선언
 - Load balanced 지원
+
+## FeignClient 로그 사용
+
+
+## FeignException
+- FeignException 발생  `=>원래 발생하는 Exception이 아닌 FeignException 발생함.`
+- 
