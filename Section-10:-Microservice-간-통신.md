@@ -37,3 +37,10 @@ logging:
   - 잘못된 주소 입력 시 본래 Microservice에서는 404 발생하지만 최종 Feign Client에서는 FeignException(500)이 발생함.
 
 ## FeignErrorDecoder
+
+## 데이터 동기화 문제
+- Orders Service 2개 기동
+  - Orders 데이터도 분산 저장 -> 동기화 문제
+  - 해결책1: 하나의 Database 사용
+  - 해결책2: Database 간의 동기화
+  - 해결책3: Kafka Connector + DB
