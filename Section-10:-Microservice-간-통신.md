@@ -20,8 +20,20 @@
 - Load balanced 지원
 
 ## FeignClient 로그 사용
-
+```java
+	@Bean
+	public Logger.Level feignLoggerLevel() {
+		return Logger.Level.FULL;
+	}
+```
+```yml
+logging:
+  level:
+    com.example.userservice.client: DEBUG
+```
 
 ## FeignException
 - FeignException 발생  `=>원래 발생하는 Exception이 아닌 FeignException 발생함.`
   - 잘못된 주소 입력 시 본래 Microservice에서는 404 발생하지만 최종 Feign Client에서는 FeignException(500)이 발생함.
+
+## FeignErrorDecoder
