@@ -25,8 +25,12 @@
 - 다양한 3rd party library 존재
   - cwiki.apache.org/confluence/display/AFAKA/Clients
 
-## Kafka 서버 기동
+### Kafka 서버 기동
 - Zookeeper 및 Kakfa 서버 구동
 - Topic 생성
 - Topic 목록 확인
 - Topic 정보 확인
+
+## Ecosystem 2 - Kafka Connect
+- Kafka Connect를 통해 Data를 Import/Export 가능
+- 코드 없이 Configuration으로 데이터를 이동
