@@ -15,5 +15,18 @@
   - 3대 이상의 Broker Cluster 구성
   - Zookeeper 연동 (Cluster로 구성된 Kafka Broker 서버를 코디네이팅하는 역할)
   - n개 Broker 중 1대는 Controller 기능 수행
+- Kafka 3대 이상, Zookeeper도 3개 정도 구성하여 운영하는 것이 안정적임.
 
 ## Kafka 설치
+
+## Ecosystem 1 - Kafka Client
+- kafa와 데이터를 주고 받기 위해 사용하는 Java Library
+- producer, Consumer, Admin, Stream 등 Kafka 관련 API 제공
+- 다양한 3rd party library 존재
+  - cwiki.apache.org/confluence/display/AFAKA/Clients
+
+## Kafka 서버 기동
+- Zookeeper 및 Kakfa 서버 구동
+- Topic 생성
+- Topic 목록 확인
+- Topic 정보 확인
