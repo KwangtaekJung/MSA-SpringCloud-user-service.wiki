@@ -34,3 +34,13 @@
 ## Ecosystem 2 - Kafka Connect
 - Kafka Connect를 통해 Data를 Import/Export 가능
 - 코드 없이 Configuration으로 데이터를 이동
+
+#### Maria 설치 및 구동
+- 윈도우 MariaDB MSI으로 설치
+- 윈도우 MariaDB 구동
+  - 구동방법1) MySQL Client로 구동
+    - MySQL [(none)] show databases;
+    - MySQL [(none)] create database mydb;
+    - MySQL [(none)] use mydb;
+    - MySQL [(none)] show tables;
+  - 구동방법2) HeidlSQL로 접속
