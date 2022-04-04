@@ -27,6 +27,8 @@
 
 ### Kafka 서버 기동
 - Zookeeper 및 Kakfa 서버 구동
+  - `PS C:\workspace\tools\kafka_2.13-3.1.0> .\bin\windows\zookeeper-server-start.bat .\config\zookeeper.properties`
+  - `PS C:\WorkSpace\tools\kafka_2.13-3.1.0> .\bin\windows\kafka-server-start.bat .\config\server.properties`
 - Topic 생성
 - Topic 목록 확인
 - Topic 정보 확인
@@ -44,3 +46,20 @@
     - MySQL [(none)] use mydb;
     - MySQL [(none)] show tables;
   - 구동방법2) HeidlSQL로 접속
+
+#### Kafka Connect 설치 및 구동
+- 설치
+  - Kafka Connect 설치 (confluent-6.1.0)
+  - JDBC Connector 설치 (confluentinc-kafka-connect-jdbc-10.3.3)
+- 구동
+  - Zookeeper와 Kafka Server가 구동 되어있는 상태여야 함.
+  - `PS C:\WorkSpace\tools\confluent-6.1.0> .\bin\windows\connect-distributed.bat .\etc\kafka\connect-distributed.properties`
+  - Topic 확인
+    ```
+    PS C:\WorkSpace\tools\confluent-6.1.0> .\bin\windows\kafka-topics.bat --bootstrap-server localhost:9092 --list
+    __consumer_offsets
+    connect-configs
+    connect-offsets
+    connect-status
+    quickstart-events
+    ```
