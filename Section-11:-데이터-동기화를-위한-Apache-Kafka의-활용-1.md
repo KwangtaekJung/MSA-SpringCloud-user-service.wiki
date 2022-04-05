@@ -51,6 +51,11 @@
 - 설치
   - Kafka Connect 설치 (confluent-6.1.0)
   - JDBC Connector 설치 (confluentinc-kafka-connect-jdbc-10.3.3)
+    - JDBC Connector 설치
+    - ./etc/kafka/connect-distributed.properties 파일 마지막에 아래 plugin 정보 추가
+      - `plugin.path=\C:\\WorkSpace\\tools\\confluentinc-kafka-connect-jdbc-10.3.3\\lib`
+    - JdbcSourceConnector에서 MariaDB 사용하기 위해 mariadb 드라이버 복사
+      - ./share/java/kafka 폴더에 mariadb-java-client-2.7.2.jar 파일 복사(.m2/repository/org/mariadb/jdbc/mariadb-java-client/2.7.2에 있음.)
 - 구동
   - Zookeeper와 Kafka Server가 구동 되어있는 상태여야 함.
   - `PS C:\WorkSpace\tools\confluent-6.1.0> .\bin\windows\connect-distributed.bat .\etc\kafka\connect-distributed.properties`
