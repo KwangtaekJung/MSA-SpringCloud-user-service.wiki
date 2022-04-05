@@ -30,8 +30,11 @@
   - `PS C:\workspace\tools\kafka_2.13-3.1.0> .\bin\windows\zookeeper-server-start.bat .\config\zookeeper.properties`
   - `PS C:\WorkSpace\tools\kafka_2.13-3.1.0> .\bin\windows\kafka-server-start.bat .\config\server.properties`
 - Topic 생성
+  - `PS C:\WorkSpace\tools\kafka_2.13-3.1.0> .\bin\windows\kafka-topics.bat --create --topic quickstart-events --bootstrap-server localhost:9092 --partitions 1`
 - Topic 목록 확인
+  - `PS C:\WorkSpace\tools\kafka_2.13-3.1.0> .\bin\windows\kafka-topics.bat --bootstrap-server localhost:9092 --list`
 - Topic 정보 확인
+  - `PS C:\WorkSpace\tools\kafka_2.13-3.1.0> .\bin\windows\kafka-topics.bat --describe --topic quickstart-events --bootstrap-server localhost:9092`
 
 ## Ecosystem 2 - Kafka Connect
 - Kafka Connect를 통해 Data를 Import/Export 가능
