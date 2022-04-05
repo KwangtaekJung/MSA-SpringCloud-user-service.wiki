@@ -38,3 +38,16 @@
 
 ## Kafka Sink Connect 테스트
 - Kafka Sink Connect 추가 (MariaDB)
+  - sink connect와 연결된 table이 생성된 것을 mariaDB에서 확인 가능
+  ```
+  MariaDB [mydb]> show tables;
+  +----------------+
+  | Tables_in_mydb |
+  +----------------+
+  | my_topic_users |  <== 토픽과 동일한 이름의 table이 생성된다.
+  | users          |
+  +----------------+
+  2 rows in set (0.001 sec)
+  ```
+### users 테이블에 insert -> source connect에 의해 topic에  등록됨. -> sink connect에 의해 my_topic_users 테이블에 자동으로 insert됨.
+### kafka producer를 이용해 포멧을 맞춰 my_topic_users 토픽에 등록하면 sink connect에 의해 my_topic_users 테이블에 자동으로 insert됨.
