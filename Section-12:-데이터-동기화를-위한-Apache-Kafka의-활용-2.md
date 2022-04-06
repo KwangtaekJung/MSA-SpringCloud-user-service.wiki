@@ -1,5 +1,8 @@
 ## Kafka Source Connect 테스트
 - Kafka Source Connect 추가 (MariaDB) 
+  ```
+  curl --location --request POST '127.0.0.1:8083/connectors'
+  ```
   ```json
   {
     "name": "my-source-connect",
