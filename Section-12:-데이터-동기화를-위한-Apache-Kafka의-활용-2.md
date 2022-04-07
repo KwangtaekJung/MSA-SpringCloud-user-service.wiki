@@ -43,9 +43,32 @@
 
 ## Orders Microservice 수정 - Order Kafka Topic
 - Orders Service의 Producer에서 발행하기 위한 메시지 등록
-- Orders Service의 OrderProducer 생성
-- Orders Service를 위한 Kafka Sink Connector 추가 (Postman 이용)
 
 ## Orders Microservice 수정 - Order Kafka Producer
+- Orders Service의 OrderProducer 생성
 
 ## Kafka를 활용한 데이터 동기화 테스트 2
+- Zookeeper, Kafka Server 및 Kafka Connect 구동
+- Orders Service를 위한 Kafka Sink Connector 추가 (Postman 이용)
+  - 현재 connector 조회 (Postman 이용, GET http://127.0.0.1:8083/connectors)
+  - my-order-sink-connector 추가 (POST 127.0.0.1:8083/connectors)
+    ```
+    {
+        "name": "my-order-sink-connect",
+        "config": {
+            "connector.class" : "io.confluent.connect.jdbc.JdbcSinkConnector",
+            "connection.url": "jdbc:mysql://localhost:3306/mydb",
+            "connection.user" : "root",
+            "connection.password" : "jung050@14",
+            "auto.create" : "true",
+            "auto.evolve" : "true",
+            "delete.enabled" : "false",
+            "mode" : "incrementing",
+            "tasks.max" : "1",
+            "topics" : "orders"
+        }
+    }
+    ```
+  - 주문 테스트
+    - 2개의 Order Service 기동
+
