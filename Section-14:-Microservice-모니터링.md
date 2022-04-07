@@ -33,3 +33,6 @@
 - Grafana
   - 데이터 시각화, 모니터링 및 분석을 위한 오픈소스 애플리케이션
   - 시계열 데이터를 시각화하기 위한 대시보드 제공
+- Grafana - Prometheus 연동
+  - Data Source 추가: Grafana에서 Configuration > Data Source > Prometheus 추가
+  - Dashborad 추가: Grafana에서 Create > import > JVM Micrometer(11892), Prometheus 2.0(3662), Spring Cloud Gateway(11506)
