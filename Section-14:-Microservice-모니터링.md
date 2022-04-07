@@ -22,3 +22,14 @@
   - postman 이용해 호출한다.
     - http://host.docker.internal:54042/actuator/metrics 에서 확인 가능 (실제 호출하기 전에는 안보임.)
     - http://host.docker.internal:54042/actuator/prometheus
+
+### Prometheus + Grafana
+- Prometheus
+  - Metrics를 수집하고 모니터링 및 알람에 사용되는 오픈소스 애플리케이션
+  - 2016년부터 CNCF에서 관리되는 2번째 공식 프로젝트
+    - Level DB -> Time Series Database(TSDB)
+  - PUll 방식의 구조와 다양한 Metric Exporter 제공
+  - 시계열 DB에 Metrics 저장 -> 조회 가능 (Qeury)
+- Grafana
+  - 데이터 시각화, 모니터링 및 분석을 위한 오픈소스 애플리케이션
+  - 시계열 데이터를 시각화하기 위한 대시보드 제공
