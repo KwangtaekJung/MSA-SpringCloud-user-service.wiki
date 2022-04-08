@@ -249,7 +249,67 @@ $ docker network inspect ecommerce-network
 ]
 ```
 
+### Apigateway Service
+- $ ./mvnw clean compile package -DskipTests=true
+- $ docker build -t kt79jung/apigateway-service:1.0 .
+- $ docker push kt79jung/apigateway-service:1.0 
+```
+$ docker run -d -p 8000:8000 --network ecommerce-network \
+    -e "spring.cloud.config.uri=http://config-service:8888" \
+    -e "spring.rabbitmq.host=rabbitmq" \
+    -e "eureka.client.serviceUrl.defaultZone=http://discovery-service:8761/eureka/" \
+    --name apigateway-service kt79jung/apigateway-service:1.0
+```
 
+### Build, Run MariaDB
+- 로컬에 설치한 MariaDB에 만들어 놨던 DB를 컨테이너 MariaDB에 복사하는 방식으로 만들어 본다.
+```
+FROM mariadb
+ENV MYSQL_ROOT_PASSWORD jung050@14
+ENV MYSQL_DATABASE mydb
+COPY ./mysql_data/data /var/lib/mysql
+EXPOSE 3306
+ENTRYPOINT ["mysqld", "--user=root"]
+```
+```
+PS C:\WorkSpace\study\inflearn\springcloud\docker-files> docker exec -it mariadb /bin/bash
+root@9c9a988d625f:/# mysql -h127.0.0.1 -uroot -p           
+Enter password: 
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 3
+Server version: 10.7.3-MariaDB-1:10.7.3+maria~focal mariadb.org binary distribution
 
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
 
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mydb               |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.000 sec)
+
+MariaDB [(none)]> use mydb;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+MariaDB [mydb]> show tables;
++----------------+
+| Tables_in_mydb |
++----------------+
+| my_topic_users |
+| orders         |
+| users          |
++----------------+
+3 rows in set (0.000 sec)
+
+MariaDB [mydb]>
+```
 
