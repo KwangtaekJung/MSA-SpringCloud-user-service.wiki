@@ -1,0 +1,199 @@
+# Section 16: 애플리케이션 배포   Docker Container
+- Design Deployment
+- Configuration server
+- Eureka Discovery
+- API Gateway
+- MariaDB
+- Kafka
+- Zipkin
+- Monitoring
+- Microervices
+- Multiple Environments
+
+### Running Microservices
+- Intellij IDEA
+- Exported JAR file
+- Docker Container
+
+### Running Microservices in Local
+
+### Create Bridge Network
+- Bridge network 
+- Host network
+- None network 
+```
+PS C:\Users\kt79j> docker network create --gateway 172.18.0.1 --subnet 172.18.0.0/16 ecommerce-network
+c7ddc2c48bff97fcaa1514c2e92ca08d93cff09cbf21f0c9b586500334bbf7b1
+PS C:\Users\kt79j> docker inspect ecommerce-network
+[
+    {
+        "Name": "ecommerce-network",
+        "Id": "c7ddc2c48bff97fcaa1514c2e92ca08d93cff09cbf21f0c9b586500334bbf7b1",
+        "Created": "2022-04-08T12:33:14.8773572Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {},
+        "Options": {},
+        "Labels": {}
+    }
+]
+```
+```
+PS C:\Users\kt79j> docker run -d --name rabbitmq --network ecommerce-network -p 15672:15672 -p 5672:5672 -p 15671:15671 -p 4369:4369 -e RABBITMQ_DEFAULT_USER=guest -e RABBITMQ_DEFAULT_PASS=guest rabbitmq:management
+Unable to find image 'rabbitmq:management' locally
+management: Pulling from library/rabbitmq
+e0b25ef51634: Already exists
+62ed3501fa5f: Pull complete
+203d3cfb296c: Pull complete
+64bcd2776fd6: Pull complete
+c706755ca577: Pull complete
+462f63b0d480: Pull complete
+c0adbd0b99d8: Pull complete
+e63a49b3e166: Pull complete
+fd744509516e: Pull complete
+16b0f07d5dc6: Pull complete
+Digest: sha256:4eb967e3adb024f232f5aec77ddc559256b826d00f630e9cfb0d4b2b39e6b003
+Status: Downloaded newer image for rabbitmq:management
+7b3374a77f713be450a
+```
+
+```
+PS C:\Users\kt79j> docker inspect ecommerce-network
+[
+    {
+        "Name": "ecommerce-network",
+        "Id": "c7ddc2c48bff97fcaa1514c2e92ca08d93cff09cbf21f0c9b586500334bbf7b1",
+        "Created": "2022-04-08T12:33:14.8773572Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {
+            "7b3374a77f713be450ae8d307566160d63796dcf5814736d1c1cc97e539da06e": {
+                "Name": "rabbitmq",
+                "EndpointID": "e689c1362f36cbf517ab3ef06ec84d2cef4b14f6c6045f8d37d57df1ece34ffd",
+                "MacAddress": "02:42:ac:12:00:02",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {},
+        "Labels": {}
+
+```
+
+### Run RabbitMq
+- `PS C:\Users\kt79j> docker run -d --name rabbitmq --network ecommerce-network -p 15672:15672 -p 5672:5672 -p 15671:15671 -p 4369:4369 -e RABBITMQ_DEFAULT_USER=guest -e RABBITMQ_DEFAULT_PASS=guest rabbitmq:management`
+
+
+### Create Config Server Docker Image
+- `$ ./mvnw clean compile package -DskipTests=true`
+- `$ docker build -t kt79jung/config-service:1.0 .`
+```
+$ docker images
+REPOSITORY                                                TAG                                                                        IMAGE ID       CREATED          SIZE
+kt79jung/config-service                                   1.0                                                                        746dc47c241d   11 seconds ago   441MB
+```
+```
+$ docker run -d -p 8888:8888 --network ecommerce-network -e "spring.rabbitmq.host=rabbitmq" -e "spring.profiles.active=default" --name config-service kt79jung/config-service:1.0
+838db9b0f046aa4d5a8467f0bdbc13a0c5618c4c4b884aea6c4f3bd75900f7b9
+
+kt79j@DESKTOP-72EP283 MINGW64 /c/WorkSpace/study/inflearn/springcloud/config-service (main)
+$ docker ps
+CONTAINER ID   IMAGE                         COMMAND                  CREATED          STATUS          PORTS                                                                                                                        NAME
+S
+838db9b0f046   kt79jung/config-service:1.0   "java -jar ConfigSer…"   6 seconds ago    Up 5 seconds    0.0.0.0:8888->8888/tcp                                                                                                       con
+fig-service
+```
+```
+$ docker inspect ecommerce-network
+[
+    {
+        "Name": "ecommerce-network",
+        "Id": "c7ddc2c48bff97fcaa1514c2e92ca08d93cff09cbf21f0c9b586500334bbf7b1",
+        "Created": "2022-04-08T12:33:14.8773572Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {
+            "7b3374a77f713be450ae8d307566160d63796dcf5814736d1c1cc97e539da06e": {
+                "Name": "rabbitmq",
+                "EndpointID": "7cd554c3212b1463061d911a29f4e1df4fb1639217a239717d586f6d169eef84",
+                "MacAddress": "02:42:ac:12:00:02",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "838db9b0f046aa4d5a8467f0bdbc13a0c5618c4c4b884aea6c4f3bd75900f7b9": {
+                "Name": "config-service",
+                "EndpointID": "cd5d07337240126fa78931083351e73fe72746ed3139cc2f55a4fccfa7e164e5",
+                "MacAddress": "02:42:ac:12:00:03",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {},
+        "Labels": {}
+    }
+]
+```
+
+- `$ docker logs config-service`
+
+### Discovery Service
+
+
+
+
+
+
