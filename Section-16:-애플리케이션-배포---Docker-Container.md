@@ -191,7 +191,63 @@ $ docker inspect ecommerce-network
 - `$ docker logs config-service`
 
 ### Discovery Service
-
+- `$ docker build -t kt79jung/discovery-service:1.0 .`
+- `$ docker run -d -p 8761:8761 --network ecommerce-network -e "spring.cloud.config.uri=http://config-server:8888" --name discovery-service kt79jung/discovery-service:1.0`
+```
+$ docker network inspect ecommerce-network
+[
+    {
+        "Name": "ecommerce-network",
+        "Id": "c7ddc2c48bff97fcaa1514c2e92ca08d93cff09cbf21f0c9b586500334bbf7b1",
+        "Created": "2022-04-08T12:33:14.8773572Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {
+            "68a77228a7ade2fa9e5f635cf1c6cb6fcdac65611c6f0f8ba6adcd35baef3586": {
+                "Name": "discovery-service",
+                "EndpointID": "1afb1ee1c5813ea155be75219ae0d3ccb1d9197d8502c39f8662d31c38f9bb8f",
+                "MacAddress": "02:42:ac:12:00:04",
+                "IPv4Address": "172.18.0.4/16",
+                "IPv6Address": ""
+            },
+            "7b3374a77f713be450ae8d307566160d63796dcf5814736d1c1cc97e539da06e": {
+                "Name": "rabbitmq",
+                "EndpointID": "7cd554c3212b1463061d911a29f4e1df4fb1639217a239717d586f6d169eef84",
+                "MacAddress": "02:42:ac:12:00:02",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "f5d9c19f6e730867baac6e5d30b54c858ef55a78d32bcfa887da849de2e7f210": {
+                "Name": "config-service",
+                "EndpointID": "543ed28b7f1631c94209e1915a9431d40f4ba7f09b7e7ed7ad74527422c21dec",
+                "MacAddress": "02:42:ac:12:00:03",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {},
+        "Labels": {}
+    }
+]
+```
 
 
 
