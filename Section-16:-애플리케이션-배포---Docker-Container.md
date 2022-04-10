@@ -348,3 +348,8 @@ CONTAINER ID   IMAGE                    COMMAND                  CREATED        
 - `$ ./mvnw clean compile package -DskipTests=true`
 - `$ docker build -t kt79jung/order-service:1.0 .`
 - `$ docker run -d --network ecommerce-network --name order-service -e "spring.cloud.config.uri=http://config-service:8888" -e "spring.rabbitmq.host=rabbitmq" -e "spring.zipkin.base-url=http://zipkin:9411" -e "eureka.client.serviceUrl.defaultZone=http://discovery-service:8761/eureka/" -e "logging.file=/api-logs/orders-ws.log" -e "spring.datasource.url=jdbc:mariadb://mariadb:3306/mydb" kt79jung/order-service:1.0`
+
+### Build, Run Catalog Microservice
+- `$ docker run -d --network ecommerce-network --name catalog-service -e "spring.cloud.config.uri=http://config-service:8888" -e "spring.rabbitmq.host=rabbitmq" -e "eureka.client.serviceUrl.defaultZone=http://discovery-service:8761/eureka/" -e "logging.file=/api-logs/catalogs-ws.log" kt79jung/catalog-service:1.0`
+
+
