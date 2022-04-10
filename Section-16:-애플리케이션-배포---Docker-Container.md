@@ -313,3 +313,38 @@ MariaDB [mydb]> show tables;
 MariaDB [mydb]>
 ```
 
+### Run Kafka Server
+- Zookeeper + Kafka Standalone
+  - docker-compose로 실행
+  - git clone https://github.com/wurstmeister/kafka-docker
+  - docker-compose-single-broker.yml 수정
+
+- $ docker-compose -f docker-compose-single-broker.yml up -d
+
+### Run zipkin
+- docker run -d -p 9411:9411 --network ecommerce-network --name zipkin openzipkin/zipkin
+```
+PS C:\WorkSpace\study\inflearn\springcloud\docker-files> docker ps
+CONTAINER ID   IMAGE                    COMMAND                  CREATED             STATUS                    PORTS                                                NAMES
+35c660c94a33   openzipkin/zipkin        "start-zipkin"           46 minutes ago      Up 46 minutes (healthy)   9410/tcp, 0.0.0.0:9411->9411/tcp                     zipkin
+```
+- docker logs zipkin
+
+### Run Prometheus + Grafana
+- 기존에 설치해 놓았던 prometheus의 yml 파일 수정하고 볼륨마운트한다. (docker -v 옵션)
+- `docker run -d -p 9090:9090 --network ecommerce-network --name prometheus -v C:\WorkSpace\tools\prometheus-2.34.0.windows-amd64\promethues.yml:/etc/prometheus/prometheus.yml prom/prometheus`
+- `docker run -d -p 3000:3000 --network ecommerce-network --name grafana grafana/grafana`
+
+### Deployed Services 
+- Docker container
+- IP address, Port
+
+### Build, Run Users Microservice
+- apigateway의 ip를 찾아서 config-server에서 읽어오는 git hub에 수정해준다.
+  - `docker inspect apigateway-service`
+- `docker run -d --network ecommerce-network --name user-service -e "spring.cloud.config.uri=http://config-service:8888" -e "spring.rabbitmq.host=rabbitmq" -e "spring.zipkin.base-url=http://zipkin:9411" -e "eureka.client.serviceUrl.defaultZone=http://discovery-service:8761/eureka/" kt79jung/user-service:1.0`
+
+### Build, Run Orders Microservices
+- `$ ./mvnw clean compile package -DskipTests=true`
+- `$ docker build -t kt79jung/order-service:1.0 .`
+- `$ docker run -d --network ecommerce-network --name order-service -e "spring.cloud.config.uri=http://config-service:8888" -e "spring.rabbitmq.host=rabbitmq" -e "spring.zipkin.base-url=http://zipkin:9411" -e "eureka.client.serviceUrl.defaultZone=http://discovery-service:8761/eureka/" -e "logging.file=/api-logs/orders-ws.log" -e "spring.datasource.url=jdbc:mariadb://mariadb:3306/mydb" kt79jung/order-service:1.0`
