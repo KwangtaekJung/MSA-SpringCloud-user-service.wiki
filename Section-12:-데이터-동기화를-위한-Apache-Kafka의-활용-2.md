@@ -27,6 +27,31 @@
 ## Orders Microservice 수정 - MariaDB
 - Orders Service의 JPA 데이터베이스 교체
   - H2 DB -> MariaDB (h2-console에서도 MariaDB 접속 가능함.)
+  - MariaDB 설치 후 접속
+    ```
+    root@9c9a988d625f:/# mysql -h127.0.0.1 -uroot -p
+    Enter password:
+    ERROR 1045 (28000): Access denied for user 'root'@'127.0.0.1' (using password: YES)
+    ```
+  - 127.0.0.1로 접속이 안될 경우 조치 방법
+```
+root@9c9a988d625f:/# mysql -uroot -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 6
+Server version: 10.7.3-MariaDB-1:10.7.3+maria~focal mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> grant all privileges on *.* to 'root'@'%' identified by 'jug050@14';
+Query OK, 0 rows affected (0.002 sec)
+
+MariaDB [(none)]> flush privileges;
+Query OK, 0 rows affected (0.001 sec)
+```
+  - exit 후 다시 -h127.0.0.1로 접속해보면 접속되는 것을 확인할 수 있다.
   - MariaDB에 Orders 테이블 수동 생성한다.
     ```
     MariaDB [mydb]> create table orders (id int auto_increment primary key,
